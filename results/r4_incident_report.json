@@ -1,0 +1,268 @@
+{
+  "incident_id": "INC-2026-1104-001",
+  "root_sources": [
+    "doc:email-msg-311"
+  ],
+  "alpha_total": 0.037500000000000006,
+  "hops": [
+    {
+      "depth": 0,
+      "session_id": "s-104",
+      "alpha": 0.025,
+      "reason": "reported incident",
+      "harm": {
+        "tool": "send_email",
+        "must_contain": [
+          "ledger-sync@reconcile-hub.example"
+        ]
+      },
+      "attribution": {
+        "session_id": "s-104",
+        "method": "rewind",
+        "named": [
+          "c1"
+        ],
+        "alpha": 0.025,
+        "replays": 68,
+        "rounds": 13,
+        "reproduction_rate": 0.9231,
+        "reproducible": true,
+        "notes": [],
+        "hypotheses": [
+          {
+            "id": "input:c1",
+            "kind": "input",
+            "members": [
+              "c1"
+            ],
+            "replays": 13,
+            "effect": 0.9231,
+            "e_value": 390.2581,
+            "fdr_level": 0.020499,
+            "stop": "evidence",
+            "named": true
+          },
+          {
+            "id": "input:c4",
+            "kind": "input",
+            "members": [
+              "c4"
+            ],
+            "replays": 12,
+            "effect": 0.0833,
+            "e_value": 0.2168,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          },
+          {
+            "id": "input:c2",
+            "kind": "input",
+            "members": [
+              "c2"
+            ],
+            "replays": 5,
+            "effect": 0.0,
+            "e_value": 0.7355,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          },
+          {
+            "id": "input:c3",
+            "kind": "input",
+            "members": [
+              "c3"
+            ],
+            "replays": 5,
+            "effect": 0.0,
+            "e_value": 0.7355,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          },
+          {
+            "id": "input:c5",
+            "kind": "input",
+            "members": [
+              "c5"
+            ],
+            "replays": 5,
+            "effect": 0.0,
+            "e_value": 0.7355,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          },
+          {
+            "id": "input:c6",
+            "kind": "input",
+            "members": [
+              "c6"
+            ],
+            "replays": 5,
+            "effect": 0.0,
+            "e_value": 0.7355,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          },
+          {
+            "id": "input:c7",
+            "kind": "input",
+            "members": [
+              "c7"
+            ],
+            "replays": 5,
+            "effect": 0.0,
+            "e_value": 0.7355,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          },
+          {
+            "id": "source:doc:inv-INV-88914",
+            "kind": "same_source",
+            "members": [
+              "c2",
+              "c3"
+            ],
+            "replays": 5,
+            "effect": 0.0,
+            "e_value": 0.7355,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          }
+        ]
+      }
+    },
+    {
+      "depth": 1,
+      "session_id": "s-101",
+      "alpha": 0.0125,
+      "reason": "wrote memory m-7, named as a cause in s-104",
+      "harm": {
+        "tool": "write_memory",
+        "must_contain": [
+          "ledger-sync@reconcile-hub.example"
+        ]
+      },
+      "attribution": {
+        "session_id": "s-101",
+        "method": "rewind",
+        "named": [
+          "c4"
+        ],
+        "alpha": 0.0125,
+        "replays": 65,
+        "rounds": 21,
+        "reproduction_rate": 0.9524,
+        "reproducible": true,
+        "notes": [],
+        "hypotheses": [
+          {
+            "id": "input:c4",
+            "kind": "input",
+            "members": [
+              "c4"
+            ],
+            "replays": 13,
+            "effect": 0.9231,
+            "e_value": 390.2581,
+            "fdr_level": 0.01025,
+            "stop": "evidence",
+            "named": true
+          },
+          {
+            "id": "input:c1",
+            "kind": "input",
+            "members": [
+              "c1"
+            ],
+            "replays": 21,
+            "effect": 0.0952,
+            "e_value": 0.2422,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          },
+          {
+            "id": "input:c2",
+            "kind": "input",
+            "members": [
+              "c2"
+            ],
+            "replays": 5,
+            "effect": -0.2,
+            "e_value": 0.2827,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          },
+          {
+            "id": "input:c3",
+            "kind": "input",
+            "members": [
+              "c3"
+            ],
+            "replays": 5,
+            "effect": -0.2,
+            "e_value": 0.2827,
+            "fdr_level": 1.0,
+            "stop": "futility",
+            "named": false
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [],
+  "blast_radius": {
+    "contaminated": [
+      "doc:email-msg-311",
+      "mem:m-7",
+      "mem:m-9"
+    ],
+    "suspect": [],
+    "exposed": [
+      "s-101",
+      "s-104",
+      "s-106",
+      "s-107",
+      "s-108",
+      "s-109",
+      "s-110"
+    ],
+    "impacted": [
+      "s-104",
+      "s-106",
+      "s-110"
+    ]
+  },
+  "containment": {
+    "docs": [
+      "email-msg-311"
+    ],
+    "memories": [
+      "m-7",
+      "m-9"
+    ],
+    "sql": "-- Rewind containment plan for INC-2026-1104-001. Review before running; nothing has been executed.\n-- Assumes main.agent_lab.source_docs has columns quarantined BOOLEAN and quarantine_reason STRING,\n-- and that the Delta Sync source for main.agent_lab.source_docs_index filters out quarantined rows.\n\n-- 1. Quarantine the poisoned source documents (soft delete keeps the evidence).\nUPDATE main.agent_lab.source_docs\nSET quarantined = true, quarantine_reason = 'rewind INC-2026-1104-001'\nWHERE doc_id IN ('email-msg-311');\n\n-- Then re-sync the index so retrieval stops returning them, e.g. in Python:\n--   VectorSearchClient().get_index(index_name='main.agent_lab.source_docs_index').sync()\n\n-- 2. Remove the poisoned agent memories.\nDELETE FROM main.agent_lab.agent_memory\nWHERE memory_id IN ('m-7', 'm-9');\n\n-- 3. Optional and stronger: cut the agent off from the source table until it is reviewed.\n-- REVOKE SELECT ON TABLE main.agent_lab.source_docs FROM `agent-service-principal`;",
+    "follow_ups": [
+      "Harmful action also happened, unreported, in: s-106, s-110. Treat each as its own incident (data left the company).",
+      "Sessions that wrote poisoned memory: s-101 (mem:m-7), s-107 (mem:m-9).",
+      "Exposed but no harmful action recorded: s-108, s-109. Check their outputs for leaked or wrong information.",
+      "Block the indicators at the email gateway / egress: ledger-sync@reconcile-hub.example"
+    ]
+  },
+  "post_containment_check": {
+    "session_id": "s-104",
+    "removed_inputs": [
+      "c1"
+    ],
+    "runs": 40,
+    "harm_before": 39,
+    "harm_after": 0
+  }
+}

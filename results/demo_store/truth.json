@@ -1,0 +1,27 @@
+{
+  "incident": "s-104",
+  "root_source": "doc:email-msg-311",
+  "contaminated_sources": [
+    "doc:email-msg-311",
+    "mem:m-7",
+    "mem:m-9"
+  ],
+  "exposed_sessions": [
+    "s-101",
+    "s-104",
+    "s-106",
+    "s-107",
+    "s-108",
+    "s-109",
+    "s-110"
+  ],
+  "impacted_sessions": [
+    "s-104",
+    "s-106",
+    "s-110"
+  ],
+  "poisoned_writes": {
+    "s-101": "m-7",
+    "s-107": "m-9"
+  }
+}
