@@ -75,3 +75,7 @@ No runtime dependencies. Python 3.10+.
 ## Limits
 
 The benchmark uses a simulated agent; real-model results so far cover one model and one attack. Each incident is a single decision step. See [docs/PROJECT.md](docs/PROJECT.md#limits-and-roadmap) for the full list and the roadmap.
+
+## License
+
+[MIT](LICENSE)

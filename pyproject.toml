@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Post-incident forensics for AI agents: name the input that caused a harmful action, with a controlled false-accusation rate, then trace and contain it across sessions."
 readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "MIT"}
 dependencies = []
 
 [project.optional-dependencies]
