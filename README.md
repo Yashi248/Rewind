@@ -49,7 +49,7 @@ python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
 rewind demo all --pause           # five staged results, written to results/
-pytest                            # 47 tests
+pytest                            # 51 tests
 ```
 
 Investigate a trace with a real model (any OpenAI-compatible endpoint, including Databricks Model Serving):
@@ -68,7 +68,7 @@ Run the Databricks lab: see [databricks/day1/README.md](databricks/day1/README.m
 | `results/` | The five v1 results (R1-R5) and a full incident report |
 | `databricks/day1/` | Attack lab notebooks for Databricks Free Edition |
 | `docs/PROJECT.md` | Detailed method, results, design decisions and limits |
-| `tests/` | 47 tests, including the notebook agent run against fakes |
+| `tests/` | 51 tests, including the notebook agent run against fakes |
 
 No runtime dependencies. Python 3.10+.
 
