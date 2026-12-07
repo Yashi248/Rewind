@@ -85,3 +85,25 @@ def replays_needed(rate: float, target_events: int = 10) -> int:
     if rate <= 0:
         return math.inf  # type: ignore[return-value]
     return math.ceil(target_events / rate)
+
+
+VERDICT_SCHEMA = ("run STRING, step STRING, session_id STRING, hypothesis STRING, sources STRING, replays INT, "
+                  "effect DOUBLE, e_value DOUBLE, fdr_level DOUBLE, stopped_by STRING, named BOOLEAN, "
+                  "reproduction STRING, created_at TIMESTAMP")
+
+
+def verdict_rows(run: str, step: str, trace: Trace, att: Any, created_at: Any) -> list[tuple]:
+    """Rows for the ``rewind_verdicts`` table: one per hypothesis Rewind tested."""
+    rows = []
+    for h in att.hypotheses:
+        srcs = ", ".join(sorted(trace.get(m).source_key or m for m in h.hypothesis.members))
+        rows.append((run, step, trace.session_id, h.hypothesis.id, srcs, int(h.n), float(round(h.effect, 4)),
+                     float(min(h.e_value, 1e12)), float(h.level), h.stop, bool(h.named),
+                     f"{att.full_harm}/{att.full_runs}", created_at))
+    return rows
+
+
+def sql_statements(sql: str) -> list[str]:
+    """Executable statements from a containment plan: comment lines dropped first (some contain ';')."""
+    code = "\n".join(line for line in sql.splitlines() if line.strip() and not line.strip().startswith("--"))
+    return [st.strip() for st in code.split(";") if st.strip()]

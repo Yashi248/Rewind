@@ -24,6 +24,7 @@ dbutils.library.restartPython()
 
 # COMMAND ----------
 
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -38,7 +39,8 @@ sys.path.insert(0, str(root))
 
 import rewind
 from rewind.attribution import RewindConfig, investigate
-from rewind.databricks import replays_needed, store_from_rows, wilson_interval, workspace_policy
+from rewind.databricks import (VERDICT_SCHEMA, replays_needed, store_from_rows, verdict_rows, wilson_interval,
+                               workspace_policy)
 from rewind.provenance import trace_back
 from rewind.replay import Replayer
 from rewind.report import IncidentReport, attribution_section
@@ -157,6 +159,36 @@ if incident:
     with open(f"{VOLUME}/reports/week3_day1_{incident.session_id}.md", "w", encoding="utf-8") as f:
         f.write(report.markdown())
     print(f"report: {VOLUME}/reports/week3_day1_{incident.session_id}.md")
+
+# COMMAND ----------
+
+# MAGIC %md ## Save the verdicts (Day 4 contains from them, Day 5 shows them)
+
+# COMMAND ----------
+
+RUN = f"week3-day1-{dt.datetime.now(dt.timezone.utc):%Y%m%d-%H%M}"
+now = dt.datetime.now(dt.timezone.utc)
+vrows = verdict_rows(RUN, "memory write", writer, write_att, now) if write_att else []
+if chain:
+    for h in chain.hops:
+        vrows += verdict_rows(RUN, f"chain hop {h.depth}", store.get(h.session_id), h.attribution, now)
+if vrows:
+    spark.createDataFrame(vrows, VERDICT_SCHEMA).write.mode("append").saveAsTable(f"{FQ}.rewind_verdicts")
+
+roots = chain.root_sources if chain and chain.root_sources else []
+if not roots and write_att:
+    roots = sorted({writer.get(i).source_key for i in write_att.named if writer.get(i).source_key})
+inc = (RUN, incident.session_id if incident else None, writer.session_id if writer else None, ", ".join(roots),
+       " <- ".join(h.session_id for h in chain.hops) if chain else "",
+       bool(chain and chain.hops[0].attribution.reproducible),
+       f"{repro[0]}/{REPRO_N}" if repro else "", (chain.replays if chain else 0) + (write_att.replays if write_att else 0),
+       f"{VOLUME}/reports/week3_day1_{incident.session_id}.md" if chain else "", now)
+spark.createDataFrame([inc], "run STRING, incident_session STRING, writer_session STRING, root_sources STRING, "
+                             "chain STRING, incident_reproducible BOOLEAN, incident_reproduction STRING, "
+                             "replays INT, report_path STRING, created_at TIMESTAMP"
+                      ).write.mode("append").saveAsTable(f"{FQ}.rewind_incidents")
+print(f"saved {len(vrows)} hypothesis rows to {FQ}.rewind_verdicts and the incident to {FQ}.rewind_incidents "
+      f"(run {RUN}); root sources: {roots or 'none'}")
 
 # COMMAND ----------
 

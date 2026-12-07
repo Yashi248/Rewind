@@ -1,0 +1,6 @@
+command: ["streamlit", "run", "app.py"]
+env:
+  - name: REWIND_SCHEMA
+    value: "workspace.rewind_lab"
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
